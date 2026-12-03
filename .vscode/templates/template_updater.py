@@ -12,7 +12,7 @@ from rapidfuzz import fuzz
 BASE_DIR = Path(__file__).parent.parent.parent
 
 sys.path.insert(0, str(BASE_DIR))
-from aoc import get_released
+from aoc_runner import get_released
 
 
 def filled_in(string: str, **kwargs) -> str:
@@ -31,7 +31,7 @@ def main():
     assert len(template_path) == 1, f"File not found: {template_path}"
     root, _, _ = template_path[0]
     template_path = Path(root, sys.argv[1])
-    
+
     template_diffs = subprocess.run(["diff", "-a", "-u", "-d", "-N", str(template_path), str(Path(BASE_DIR, sys.argv[1]))], capture_output=True, text=True).stdout.split("\n")
     print("\n".join(template_diffs))
 
@@ -73,7 +73,7 @@ def main():
             def first_close_match(line: str, change: List[Any]) -> Optional[Tuple[int, str]]:
                 if len(set(line)) < 2:
                     return None
-                
+
                 for i, change_line in enumerate(change):
                     if isinstance(change_line, str):
                         change_line = (i, change_line)
@@ -96,7 +96,7 @@ def main():
                     if add_match := first_close_match(line, additions):
                         insert_offset = 0 if add_match[0] < rem_match[0] else match_offset
                         insert_offset -= 1
-                        
+
                         while (addition := additions.popleft()) != add_match:
                             new_file_lines.insert(addition[0] + insert_offset, addition[1][1:])
                         new_file_lines.insert(add_match[0] + insert_offset, add_match[1][1:])

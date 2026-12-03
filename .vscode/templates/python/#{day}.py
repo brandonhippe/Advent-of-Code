@@ -1,32 +1,33 @@
+import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, List, Optional, Tuple
+from typing import Any
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 from Modules.timer import Timer
 
 
-def part1(data: List[str]) -> Any:
+def part1(data: list[str]) -> Any:
     """ #{year} Day #{day} Part 1
     """
 
     return NotImplemented
 
 
-def part2(data: List[str]) -> Any:
+def part2(data: list[str]) -> Any:
     """ #{year} Day #{day} Part 2
     """
 
     return NotImplemented
 
 
-def main(input_path: Optional[Path | str]=None, verbose: bool=False) -> Tuple[Tuple[Any, float]]:
+def main(input_path: Path | str | None=None, verbose: bool=False) -> tuple[tuple[Any, float], ...]:
     if not input_path:
         if not (input_path := sys.argv[1] if len(sys.argv) > 1 else None):
             year, day = re.findall(r'\d+', str(__file__))[-2:]
-            input_path = Path(Path(__file__).parent.parent.parent, "Inputs", f"{year}_{day}.txt")
-    
+            input_path = Path(Path(__file__).parent.parent.parent, "Inputs", os.environ["AOC_COOKIE"], f"{year}_{day}.txt")
+
     with open(input_path, encoding='UTF-8') as f:
         data = [line.strip('\n') for line in f.readlines()]
 

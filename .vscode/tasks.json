@@ -29,7 +29,7 @@
 		{
 			"type": "shell",
 			"label": "Fetch All",
-			"command": "git fetch && git submodule --quiet foreach git pull && git pull",
+			"command": "git fetch && git submodule --quiet foreach git pull origin main && git pull origin main",
 			"detail": "Fetches all changes from remote and updates submodules",
 			"problemMatcher": [],
 			"runOptions": {
