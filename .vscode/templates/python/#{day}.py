@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-sys.path.append(str(Path(__file__).parent.parent.parent))
+sys.path.append(str(Path(__file__).parents[2]))
 from Modules.timer import Timer
 
 
@@ -23,13 +23,13 @@ def part2(data: list[str]) -> Any:
 
 
 def main(input_path: Path | str | None=None, verbose: bool=False) -> tuple[tuple[Any, float], ...]:
-    if not input_path:
-        if not (input_path := sys.argv[1] if len(sys.argv) > 1 else None):
-            year, day = re.findall(r'\d+', str(__file__))[-2:]
-            input_path = Path(Path(__file__).parent.parent.parent, "Inputs", os.environ["AOC_COOKIE"], f"{year}_{day}.txt")
+    year, day = re.findall(r'\d+', str(__file__))[-2:]
+    input_path = input_path or (sys.argv[1] if len(sys.argv) > 1 else None) or Path(Path(__file__).parents[2], "Inputs", os.environ["AOC_COOKIE"], f"{year}_{day}.txt")
+    input_path = Path(input_path)
+    assert input_path.exists(), "No input file!"
 
     with open(input_path, encoding='UTF-8') as f:
-        data = [line.strip('\n') for line in f.readlines()]
+        data = [line.strip('\n') for line in f]
 
     with Timer() as p1_time:
         p1 = part1(data)
